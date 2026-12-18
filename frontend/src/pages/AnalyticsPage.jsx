@@ -94,7 +94,7 @@ export default function AnalyticsPage() {
                 <XAxis dataKey="severity" stroke="#94a3b8" fontSize={12} />
                 <YAxis stroke="#94a3b8" fontSize={12} allowDecimals={false} />
                 <Tooltip {...TOOLTIP_PROPS} />
-                <Bar dataKey="count" radius={[6, 6, 0, 0]}>
+                <Bar dataKey="count" radius={[6, 6, 0, 0]} isAnimationActive={false}>
                   {vulnerabilitiesBySeverity.map((entry) => (
                     <Cell
                       key={entry.severity}
@@ -118,7 +118,7 @@ export default function AnalyticsPage() {
                 <XAxis dataKey="status" stroke="#94a3b8" fontSize={12} />
                 <YAxis stroke="#94a3b8" fontSize={12} allowDecimals={false} />
                 <Tooltip {...TOOLTIP_PROPS} />
-                <Bar dataKey="count" fill="#06b6d4" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="count" fill="#06b6d4" radius={[6, 6, 0, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -150,6 +150,7 @@ export default function AnalyticsPage() {
                     stroke="#22d3ee"
                     strokeWidth={2.5}
                     dot={{ r: 4 }}
+                    isAnimationActive={false}
                   />
                   <Line
                     type="monotone"
@@ -158,6 +159,7 @@ export default function AnalyticsPage() {
                     stroke="#34d399"
                     strokeWidth={2.5}
                     dot={{ r: 4 }}
+                    isAnimationActive={false}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -188,6 +190,7 @@ export default function AnalyticsPage() {
                     innerRadius={58}
                     outerRadius={92}
                     paddingAngle={4}
+                    isAnimationActive={false}
                   >
                     {riskDistribution.map((entry) => (
                       <Cell
@@ -227,6 +230,7 @@ export default function AnalyticsPage() {
                     innerRadius={58}
                     outerRadius={92}
                     paddingAngle={4}
+                    isAnimationActive={false}
                   >
                     {resolvedVsUnresolved.map((entry, idx) => (
                       <Cell key={entry.name} fill={RESOLUTION_COLORS[idx % RESOLUTION_COLORS.length]} />

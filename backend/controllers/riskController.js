@@ -72,7 +72,19 @@ async function deleteRiskAssessment(req, res, next) {
       return res.status(404).json({ message: 'Risk assessment not found.' });
     }
 
+    const assessmentId = assessment._id;
+    const title = assessment.title;
     await assessment.deleteOne();
+
+    await logActivity({
+      user: req.user,
+      action: 'RISK_ASSESSMENT_DELETED',
+      entityType: 'RiskAssessment',
+      entityId: assessmentId,
+      details: `Deleted risk assessment "${title}"`,
+      ipAddress: req.ip,
+    });
+
     return res.status(200).json({ message: 'Risk assessment deleted successfully.' });
   } catch (error) {
     return next(error);

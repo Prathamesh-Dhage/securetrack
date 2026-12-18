@@ -1,9 +1,6 @@
 const Incident = require('../models/Incident');
 const logActivity = require('../utils/logActivity');
-
-function escapeRegex(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
+const { escapeRegex } = require('../utils/query');
 
 const RESOLVED_STATUSES = ['Resolved', 'Closed'];
 
